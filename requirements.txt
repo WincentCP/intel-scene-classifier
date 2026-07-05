@@ -1,0 +1,7 @@
+tensorflow>=2.15.0
+tensorflowjs>=4.17.0
+split-folders>=0.5.1
+matplotlib>=3.8.2
+numpy>=1.26.3
+kaggle>=1.6.3
+Pillow>=10.2.0

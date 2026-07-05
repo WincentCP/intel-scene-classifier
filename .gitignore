@@ -1,0 +1,11 @@
+# Python caches
+__pycache__/
+*.pyc
+
+# Jupyter Notebooks checkpoints
+.ipynb_checkpoints/
+
+# Local configuration / OS files
+.DS_Store
+Thumbs.db
+desktop.ini
