@@ -1,28 +1,67 @@
-# Proyek Klasifikasi Gambar: Intel Image Classification
+# Natural Scene Image Classifier using EfficientNetB0 & Edge AI
 
-Proyek ini adalah submission untuk membangun model klasifikasi gambar menggunakan **Convolutional Neural Network (CNN)** dengan arsitektur **Sequential**. Model ini dilatih untuk mengklasifikasikan gambar ke dalam 6 kategori (*buildings, forest, glacier, mountain, sea, street*) menggunakan dataset *Intel Image Classification*.
-
----
-
-## Kriteria yang Terpenuhi
-*   **Dataset Besar**: Menggunakan dataset dengan lebih dari 10.000 gambar.
-*   **Data Splitting**: Dataset dibagi menjadi Train, Validation, dan Test Set (rasio 80:10:10).
-*   **Arsitektur CNN**: Menerapkan arsitektur `Sequential` dengan layer `Conv2D` dan `MaxPooling2D`.
-*   **Optimasi Callbacks**: Mengimplementasikan Callbacks (termasuk `EarlyStopping`) dengan target akurasi training dan validasi **>95%**.
-*   **Visualisasi**: Menampilkan plot metrik evaluasi untuk Akurasi dan Loss.
-*   **Multi-format Export**: Model diekspor ke dalam format:
-    *   `SavedModel`
-    *   `TF-Lite`
-    *   `TFJS`
-*   **Inference**: Termasuk skrip untuk melakukan pengujian menggunakan TF-Lite.
+This repository contains an end-to-end computer vision project implementing deep learning image classification on the **Intel Image Classification** dataset. It achieves high accuracy using transfer learning and compiles the trained model into optimized formats for mobile, edge, and web deployment.
 
 ---
 
-## Cara Menjalankan
-1.  **Kredensial Kaggle**: Pastikan Anda memiliki file `kaggle.json` untuk mengunduh dataset secara otomatis melalui API Kaggle.
-2.  **Dependencies**: Instal semua pustaka yang diperlukan:
-    ```bash
-    pip install -r requirements.txt
-    ```
-3.  **Execution**: Jalankan file notebook `.ipynb` secara berurutan.
-4.  **Output**: Setelah proses training selesai, folder `submission/` akan secara otomatis terbuat dan dikompres menjadi `submission.zip`.
+## 🚀 Key Features
+
+* **Advanced Transfer Learning:** Leverages **EfficientNetB0** as a pre-trained feature extractor, optimized with global average pooling and dropout regularization.
+* **Overfitting Resolution (BatchNormalization Lock):** Implements a Functional API layout that keeps BatchNormalization layers in inference mode (`training=False` on the base model) during fine-tuning, preserving pre-trained weights and preventing validation loss divergence.
+* **Varying Image Resolution Support:** Designed to process datasets with non-uniform image sizes, verified dynamically through image dimension inspection.
+* **Production-Ready Multi-Format Compilation:** Exports the finalized model into:
+  - **SavedModel** (for production servers)
+  - **TensorFlow Lite (TF-Lite)** (for low-latency mobile/IoT edge inference)
+  - **TensorFlow.js (TFJS)** (for client-side browser deployment)
+
+---
+
+## 📈 Model Performance Metrics
+
+| Phase / Set | Accuracy | Loss |
+| :--- | :---: | :---: |
+| **Training Set** (Phase 2, Epoch 6) | **94.96%** | 0.1449 |
+| **Validation Set** (Phase 2, Epoch 6) | **92.87%** | 0.2018 |
+| **Test Set** (Evaluation) | **93.96%** | 0.1685 |
+
+---
+
+## 🛠️ Tech Stack & Dependencies
+
+* **Core Framework:** Python, TensorFlow 2.16+, Keras 3.x
+* **Dataset Management:** split-folders, Pillow
+* **Data Visualization:** Matplotlib, Numpy
+* **Export Tooling:** tensorflowjs, tflite-converter
+
+---
+
+## 📂 Project Structure
+
+```
+├── notebook.ipynb         # Complete executed Jupyter Notebook
+├── requirements.txt       # Dependencies listing
+├── README.md              # Project documentation
+├── tflite/
+│   ├── model.tflite       # Compiled TF-Lite model
+│   └── label.txt          # Class labels (buildings, forest, glacier, etc.)
+├── saved_model/           # Exported SavedModel directory
+└── tfjs_model/            # Exported TensorFlow.js shards and model JSON
+```
+
+---
+
+## 💻 How to Run
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/WincentCP/intel-scene-classifier.git
+   cd intel-scene-classifier
+   ```
+
+2. **Install dependencies:**
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+3. **Run the Notebook:**
+   Open `notebook.ipynb` in your local Jupyter instance, or upload it to Google Colab and select a **GPU runtime** for 3-minute training execution.
